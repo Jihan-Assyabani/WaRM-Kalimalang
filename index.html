@@ -1,0 +1,52 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <!--make this as an input later--> 
+        <title>OpenWaRM Dashboard</title> 
+        <meta charset="utf-8">
+
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1">
+        
+        <!-- Leaflet CSS-->
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"> 
+        
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body>
+
+        <div id="sidebar-container"></div>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <button id="menu-toggle" class="menu-toggle">
+                    ☰
+                </button>
+                <h1>Kalimalang WaRM Dashboard</h1>
+
+                <img 
+                    src="assets/logos/TBJ-logo_full-color.png"
+                    alt="Logo TBJ"
+                    class="header-logo"
+                >
+            </header>
+
+            <section class="page-content">
+                <div id="map"></div>
+            </section>
+        </main>
+        
+        <div id="sidebar-overlay"></div>
+
+        <!-- Leaflet JS -->
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script> 
+        
+        <!-- Sidebar -->
+         <script src="js/sidebar.js"></script>
+
+        <!-- Spatial Map JS -->
+        <script src="js/map.js"></script>
+    </body>
+</html>
