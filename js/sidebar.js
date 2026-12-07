@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             <nav class="sidebar-nav">
 
-                <a href="/index.html" class="nav-link">
+                <a href="/WaRM-Kalimalang" class="nav-link">
                     <span>⌂</span> Konservasi Kalimalang
                 </a>
 
