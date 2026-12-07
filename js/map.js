@@ -141,7 +141,7 @@ fetch('wrm/rivers/kalimalang.geojson') // <--------- make this as input
 });
 
 // Load remaining rivers
-fetch('wrm/rivers/Citarum_hulu.geojson') // <--------- make this as input
+fetch('wrm/rivers/citarum_hulu.geojson') // <--------- make this as input
     .then(response => response.json())
     .then(data => L.geoJSON(data, {
         style: {
