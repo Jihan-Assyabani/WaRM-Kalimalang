@@ -15,9 +15,24 @@ body {
     left: 0;
     width: 270px;
     height: 100vh;
+    z-index: 2000;
     background: #f5f8fc;
     border-right: 1px solid #dce3eb;
     overflow-y: auto;
+}
+
+/* Show overlay */
+#sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1999;
+    display: none;
+}
+
+/* Show overlay when sidebar is open */
+#sidebar-overlay.active {
+    display: block;
 }
 
 .sidebar-header {
@@ -126,8 +141,8 @@ body {
 
     /* Spacing */
     /*margin: 20px auto;*/
-    margin-left: 5%;
-    margin-right: 5%;
+    margin-left: 3%;
+    margin-right: 3%;
 }
 
 /* Hamburger button */
@@ -193,7 +208,7 @@ body {
         position: fixed;
         inset: 0;
         background: rgba(0, 0, 0, 0.4);
-        z-index: 999;
+        z-index: 1999;
     }
 
     #sidebar-overlay.active {
