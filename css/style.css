@@ -162,6 +162,50 @@ body {
     margin: 30px auto;
 }
 
+.latest-score-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #1976d2;
+}
+
+.score-info h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: #333;
+}
+
+.score-info p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.score-value {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+#latest-score {
+    font-size: 32px;
+    font-weight: bold;
+    color: #d32f2f;
+}
+
+#latest-status {
+    font-size: 13px;
+    color: #d32f2f;
+    text-align: right;
+}
+
 /* Mobile layout */
 @media (max-width: 768px) {
 
@@ -227,6 +271,18 @@ body {
 
     #sidebar-overlay.active {
         display: block;
+    }
+
+    .latest-score-card {
+        padding: 15px;
+    }
+
+    .score-info h3 {
+        font-size: 15px;
+    }
+
+    #latest-score {
+        font-size: 26px;
     }
 
 }

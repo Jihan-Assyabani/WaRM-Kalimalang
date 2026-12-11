@@ -13,6 +13,24 @@ fetch('data/result.json')
         const num_parameters = years.map(year => data[year].n_params);
         const statuses = years.map(year => data[year].status);
 
+        // Get the latest year
+        const latestYear = years[years.length - 1];
+
+        // Get the latest score and status
+        const latestScore = data[latestYear].score;
+        const latestStatus = data[latestYear].status.trim();
+
+        // Update the score card
+        document.getElementById('latest-year').textContent =
+            'Tahun: ' + latestYear;
+
+        document.getElementById('latest-score').textContent =
+            latestScore;
+
+        document.getElementById('latest-status').textContent =
+        
+            latestStatus;
+
         // Create water quality score chart
         const ctx = document 
             .getElementById('waterQualityChart')
@@ -212,7 +230,7 @@ fetch('data/result.json')
                     y: {
                         title: {
                             display: true,
-                            text: 'Index'
+                            text: 'Skor Indeks'
                         }
                     },
                     x: {
