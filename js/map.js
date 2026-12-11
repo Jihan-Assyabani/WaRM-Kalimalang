@@ -94,6 +94,7 @@ key_landmarks.forEach(function(location) {
 var mainRiver = L.layerGroup().addTo(map);
 var rivers = L.layerGroup().addTo(map);
 var reservoirs = L.layerGroup().addTo(map);
+var pollutants = L.layerGroup().addTo(map);
 var boundaries = L.layerGroup().addTo(map);
 
 
@@ -159,6 +160,24 @@ fetch('wrm/rivers/cikarang_hulu.geojson') // <--------- make this as input
         }
     }).addTo(rivers));
 
+fetch('wrm/rivers/cibeet_hulu.geojson') // <--------- make this as input
+    .then(response => response.json())
+    .then(data => L.geoJSON(data, {
+        style: {
+            color: '#40B8D5',
+            weight: 3
+        }
+    }).addTo(rivers));
+
+fetch('wrm/rivers/cibeet_channel.geojson') // <--------- make this as input
+    .then(response => response.json())
+    .then(data => L.geoJSON(data, {
+        style: {
+            color: '#40B8D5',
+            weight: 3
+        }
+    }).addTo(rivers));
+
 // Load reservoirs
 fetch('wrm/lakes/jatiluhur.geojson') // <--------- make this as input
     .then(response => response.json())
@@ -183,6 +202,49 @@ fetch('wrm/lakes/jatiluhur.geojson') // <--------- make this as input
         }
     }).addTo(reservoirs).bringToFront());
 
+// Load pollutants
+fetch('wrm/pollutant_sources/floating_sanitary.geojson')
+    .then(response => response.json())
+    .then(data => L.geoJSON(data, {
+        pointToLayer: function(feature, latlng) {
+            return L.marker(latlng, {
+                icon: L.icon({
+                    iconUrl: 'assets/icons/hand_washing.svg',
+                    iconSize: [12, 12],
+                    iconAnchor: [6, 12]
+                })
+            });
+        }
+    }).addTo(pollutants));
+
+fetch('wrm/pollutant_sources/floating_toilet.geojson')
+    .then(response => response.json())
+    .then(data => L.geoJSON(data, {
+        pointToLayer: function(feature, latlng) {
+            return L.marker(latlng, {
+                icon: L.icon({
+                    iconUrl: 'assets/icons/open_defecation.svg',
+                    iconSize: [22, 22],
+                    iconAnchor: [11, 22]
+                })
+            });
+        }
+    }).addTo(pollutants));
+
+fetch('wrm/pollutant_sources/open_waste_dump.geojson')
+    .then(response => response.json())
+    .then(data => L.geoJSON(data, {
+        pointToLayer: function(feature, latlng) {
+            return L.marker(latlng, {
+                icon: L.icon({
+                    iconUrl: 'assets/icons/waste_dump.svg',
+                    iconSize: [22, 22],
+                    iconAnchor: [11, 22]
+                })
+            });
+        }
+    }).addTo(pollutants));
+
 // Load boundaries
 fetch('wrm/adm_boundaries/bekasi_kota.geojson') // <--------- make this as input
     .then(response => response.json())
@@ -200,9 +262,10 @@ fetch('wrm/adm_boundaries/bekasi_kota.geojson') // <--------- make this as input
 // =====================================
 L.control.layers(null, {
     "Kalimalang": mainRiver,
-    "Source Rivers": rivers,
-    "Lakes and Reservoirs": reservoirs,
-    "Administrative Boundaries": boundaries
+    "Sungai sumber": rivers,
+    "Waduk": reservoirs,
+    "Sumber Pencemar": pollutants,
+    "Batas Administratif": boundaries
 }, {
     collapsed:false,
     position:'topright'
