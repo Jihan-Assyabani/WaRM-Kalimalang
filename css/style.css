@@ -118,6 +118,14 @@ body {
     font-size: 26px;
 }
 
+.header-logos {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-left: auto;
+}
+
 .header-logo {
     height: 55px;
     width: auto;
@@ -249,6 +257,10 @@ body {
         flex: 1;
     }
 
+    .header-logos {
+        gap: 8px;
+    }
+    
     .header-logo {
         height: 40px;
     }
